@@ -35,6 +35,16 @@ Merchant onboarding involves reviewing registration documents, verifying busines
 2. [Document and verification checks](app/checks.py) compare merchant details against submitted evidence and [fictional fixtures](app/fixtures.py). [The website audit](app/website.py) checks same-origin pages and uses a five-minute in-memory cache for live sites.
 3. [The review console](app/static/) displays streamed results. Local rules prioritize Red risk signals over Amber evidence gaps. The optional AI step runs after the lane is set, with a timeout that preserves the local decision.
 
+## Where AI Can Support Onboarding
+
+The current demo runs three parallel checks and uses Python rules to assign a Green, Amber, or Red lane. AI could help at three points in the workflow.
+
+- **Interpret evidence.** An LLM could extract business details from registration text with unfamiliar layouts or identify relevant clauses in a merchant’s refund policy. It could return the supporting excerpts so a reviewer can verify each finding.
+- **Recommend a risk lane.** After the checks finish, a System 1 decision model such as Jev could take the structured check results and recommend one of three predefined lanes. For example, if a site mentions refunds but leaves eligibility unclear, the model could recommend Amber so a reviewer can request clarification. A pilot could compare Jev’s recommendations with the existing rules and human-reviewed cases, paying particular attention to high-risk cases incorrectly routed Green. [Jev’s decision model](https://www.jev.guide/en/learn/what-is-jev)
+- **Explain the decision and draft next steps.** The demo already supports optional DeepSeek assistance after routing. It can summarize the evidence for an underwriter or tailor a refund and cancellation policy draft for an Amber case with a policy gap.
+
+Evidence interpretation and model-assisted lane recommendations are roadmap ideas. In an initial pilot, the model’s recommendation could run alongside the existing rules, with reviewers resolving disagreements before it influences live routing.
+
 ## How I'll Measure Success
 
 The console currently reports elapsed time for individual checks and the full demo run. A pilot would compare the following metrics against the existing review process using the same application mix.
