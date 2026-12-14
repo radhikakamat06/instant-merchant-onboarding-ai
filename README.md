@@ -75,13 +75,13 @@ Leave `DEEPSEEK_API_KEY` blank to run the complete fixture demo offline. To enab
 
 ## Demo walkthrough
 
-Choose a preset, optionally edit its details, then select **Run onboarding checks**.
+Select a demo company by name to fill in its details. Select **Categorize Company** to reveal the preset lane and enable **Run onboarding checks**. The checks use the current application details, including any edits, to produce the final routing decision.
 
 | Persona | Expected decision | Evidence |
 | --- | --- | --- |
-| Fieldnote | Green · Auto-approved in demo | Entity matches, mock registry and bank pass, and the stationery catalog and four policy pages are present. |
-| Morrow Studio | Amber · Merchant action required | A missing refund/cancellation policy triggers an editable-by-copy draft with placeholders. |
-| Northline Supply | Red · Escalated to underwriting | A catalog excerpt shows restricted vape products under a declared stationery MCC. |
+| Fieldnote Paper Goods LLP | Green · Auto-approved in demo | Entity matches, mock registry and bank pass, and the stationery catalog and four policy pages are present. |
+| Morrow Studio Private Limited | Amber · Merchant action required | A missing refund/cancellation policy triggers an editable-by-copy draft with placeholders. |
+| Northline Supply Limited | Red · Escalated to underwriting | A catalog excerpt shows restricted vape products under a declared stationery MCC. |
 
 For a second Amber example, load Fieldnote and replace the registration text with an unreadable fragment. For a custom run, enter a public merchant site and provide a UTF-8 text file, a PDF with selectable text, or pasted registration text. Use the labels `Legal name:`, `Trade name:`, and `Registration:`. Image-only scans and unreadable files return a resubmission prompt. The mock registry covers the three fixture legal names, so other merchants have a manual verification step.
 

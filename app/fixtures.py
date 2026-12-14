@@ -2,21 +2,21 @@
 
 PERSONAS = {
     "green": {
-        "business": "Fieldnote Paper Goods LLC", "trade": "Fieldnote",
+        "business": "Fieldnote Paper Goods LLP", "trade": "Fieldnote",
         "category": "5943", "website": "https://fieldnote.example",
-        "document": "Legal name: Fieldnote Paper Goods LLC\nTrade name: Fieldnote\nRegistration: FN-10482\nStatus: Active",
+        "document": "Legal name: Fieldnote Paper Goods LLP\nTrade name: Fieldnote\nRegistration: FN-10482\nStatus: Active",
         "catalog": "Shop our notebooks, planners, pens and stationery sets.",
     },
     "amber": {
-        "business": "Morrow Studio LLC", "trade": "Morrow Studio",
+        "business": "Morrow Studio Private Limited", "trade": "Morrow Studio",
         "category": "5943", "website": "https://morrow.example",
-        "document": "Legal name: Morrow Studio LLC\nTrade name: Morrow Studio\nRegistration: MS-20833\nStatus: Active",
+        "document": "Legal name: Morrow Studio Private Limited\nTrade name: Morrow Studio\nRegistration: MS-20833\nStatus: Active",
         "catalog": "Shop our journals, planners and stationery sets.",
     },
     "red": {
-        "business": "Northline Supply LLC", "trade": "Northline Supply",
+        "business": "Northline Supply Limited", "trade": "Northline Supply",
         "category": "5943", "website": "https://northline.example",
-        "document": "Legal name: Northline Supply LLC\nTrade name: Northline Supply\nRegistration: NS-39144\nStatus: Active",
+        "document": "Legal name: Northline Supply Limited\nTrade name: Northline Supply\nRegistration: NS-39144\nStatus: Active",
         "catalog": "Shop vape cartridges, nicotine pods and disposable vapes.",
     },
 }

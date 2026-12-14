@@ -3,7 +3,9 @@ const run = document.querySelector("#run");
 const error = document.querySelector("#error");
 const status = document.querySelector("#run-status");
 const decision = document.querySelector("#decision");
-const presets = [...document.querySelectorAll("[data-preset]")];
+const company = document.querySelector("#company");
+const categorize = document.querySelector("#categorize");
+const companyLane = document.querySelector("#company-lane");
 const fields = form.elements;
 const checks = {
   document: ["▤", "Document & entity"],
@@ -15,6 +17,7 @@ const labels = {pass: "Passed", review: "Action needed", risk: "Risk flagged"};
 const captions = {green: "Green Lane", amber: "Amber Lane", red: "Red Lane"};
 const cards = {};
 let configuration;
+let assignedLane = "";
 
 function node(tag, content = "", className = "") {
   const element = document.createElement(tag);
@@ -52,22 +55,38 @@ function clearDecision(title, detail) {
   decision.replaceChildren(node("h3", title), node("p", detail));
 }
 
-function updatePreset(selected) {
-  for (const button of presets) {
-    button.setAttribute("aria-pressed", String(button.dataset.preset === selected));
+function resetChecks() {
+  for (const card of Object.values(cards)) {
+    badge(card.badge, "Pending");
+    card.body.replaceChildren();
   }
 }
 
-function loadPreset(id) {
-  if (!configuration) return;
-  const persona = configuration.personas[id];
+function setCompanyLane(lane = "") {
+  assignedLane = lane;
+  const panel = companyLane.firstElementChild;
+  panel.className = lane ? `company-lane-card ${lane}` : "company-lane-card";
+  panel.querySelector("strong").textContent = captions[lane] || "Unassigned";
+  run.disabled = !lane;
+}
+
+company.addEventListener("change", () => {
+  const persona = configuration.personas[company.value];
   for (const key of ["business", "trade", "category", "website", "document"]) {
     fields.namedItem(key).value = persona[key];
   }
   fields.namedItem("file").value = "";
-  updatePreset(id);
+  setCompanyLane();
+  categorize.disabled = false;
   error.hidden = true;
-}
+  badge(status, "Ready");
+  resetChecks();
+  clearDecision("Awaiting application", "Run onboarding checks to generate a routing decision.");
+});
+
+categorize.addEventListener("click", () => {
+  setCompanyLane(company.value);
+});
 
 function handleEvent(event) {
   if (event.type === "started") {
@@ -121,38 +140,35 @@ function handleEvent(event) {
   }
 }
 
-for (const button of presets) button.addEventListener("click", () => loadPreset(button.dataset.preset));
-form.addEventListener("input", () => updatePreset(""));
 clearDecision("Awaiting application", "Run onboarding checks to generate a routing decision.");
 
-run.disabled = true;
 try {
   const response = await fetch("/api/presets");
   if (!response.ok) throw new Error("Unable to load demo presets.");
   configuration = await response.json();
+  for (const [lane, persona] of Object.entries(configuration.personas)) {
+    company.add(new Option(persona.business, lane));
+  }
   for (const [code, name] of Object.entries(configuration.categories)) {
     fields.namedItem("category").add(new Option(code === "other" ? name : `${code} · ${name}`, code));
   }
-  loadPreset("green");
-  run.disabled = false;
+  company.disabled = false;
 } catch (problem) {
-  for (const button of presets) button.disabled = true;
   error.hidden = false;
   error.textContent = problem.message;
 }
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
+  if (!assignedLane || run.disabled) return;
   const submission = new FormData(form);
   if (!submission.get("file").name) submission.delete("file");
   for (const field of fields) field.disabled = true;
-  for (const button of presets) button.disabled = true;
+  company.disabled = true;
+  categorize.disabled = true;
   error.hidden = true;
   badge(status, "In progress", "running");
-  for (const card of Object.values(cards)) {
-    badge(card.badge, "Pending");
-    card.body.replaceChildren();
-  }
+  resetChecks();
   clearDecision("Running checks", "Document, verification and website checks are running in parallel.");
   try {
     const response = await fetch("/api/onboarding", {method: "POST", body: submission});
@@ -186,6 +202,8 @@ form.addEventListener("submit", async event => {
     error.textContent = problem.message;
   } finally {
     for (const field of fields) field.disabled = false;
-    for (const button of presets) button.disabled = false;
+    company.disabled = false;
+    categorize.disabled = !company.value;
+    run.disabled = !assignedLane;
   }
 });
