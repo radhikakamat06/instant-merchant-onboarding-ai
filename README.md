@@ -4,6 +4,10 @@
 
 Intake is a working proof of concept for payment gateway onboarding. It shows how a merchant application can move from submission to a routing recommendation with evidence and next steps. The 7–10 day window is an illustrative baseline for the business hypothesis. The console measures only the current demo run.
 
+## Demo video
+
+https://github.com/user-attachments/assets/50fd44ad-8b2b-4353-985c-16ae6311012c
+
 ## The Problem
 
 Merchant onboarding involves reviewing registration documents, verifying business details, checking website policies and product categories, and referring higher-risk cases to underwriting. When reviews run sequentially or applicants receive vague requests for more evidence, merchants can wait longer and analysts spend time revisiting the same applications.
